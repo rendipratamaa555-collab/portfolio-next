@@ -3,7 +3,7 @@ import { proyek } from "@/data/proyek";
 
 export const metadata = {
     title: "Proyek",
-    description: "Daftar proyek HTML, CSS, dan JavaScript karya Agung Cahyo.",
+    description: "Daftar proyek HTML, CSS, dan JavaScript karya Rendi Pratama.",
 };
 
 export default function DaftarProyek() {

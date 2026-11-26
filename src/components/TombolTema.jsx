@@ -1,27 +1,23 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState } from "react";
 
 export default function TombolTema() {
-  // Dijalankan sekali setelah tombol tampil di browser: pakai tema yang tersimpan
-  useEffect(() => {
-    if (localStorage.getItem("tema") === "gelap") {
-      document.documentElement.classList.add("dark");
-    }
-  }, []);
+  const [gelap, setGelap] = useState(false);
 
   function gantiTema() {
-    const gelap = document.documentElement.classList.toggle("dark");
-    localStorage.setItem("tema", gelap ? "gelap" : "terang");
+    document.documentElement.classList.toggle("dark");
+    setGelap(!gelap);
   }
 
   return (
     <button
       type="button"
       onClick={gantiTema}
-      className="rounded-lg border border-white px-3 py-1 text-sm font-semibold text-white hover:border-aksen hover:bg-aksen"
+      aria-pressed={gelap}
+      className="rounded-lg border border-white px-3 py-1 text-sm font-semibold text-white transition-colors hover:bg-white hover:text-utama focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
     >
-      Mode Gelap
+      {gelap ? "Mode Terang" : "Mode Gelap"}
     </button>
   );
 }

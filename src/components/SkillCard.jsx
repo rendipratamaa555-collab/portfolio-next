@@ -1,18 +1,13 @@
-import Link from "next/link";
-
-export default function SkillCard({ nama, level, slug }) {
-    return (
-        <div className="rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 p-5 shadow-sm">
-            <h3 className="text-lg font-semibold text-primary">{nama}</h3>
-            <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">Level: {level}</p>
-            {slug && (
-                <Link
-                    href={`/keahlian/${slug}`}
-                    className="mt-3 inline-block text-sm font-semibold text-primary hover:underline"
-                >
-                    Lihat detail →
-                </Link>
-            )}
-        </div>
-    );
+export default function SkillCard({ nama, level }) {
+  return (
+    
+    <div className="min-h-[100px] rounded-xl border border-slate-200 bg-bg-card p-5 shadow-sm">
+      <h3 className="text-lg font-medium text-[#203b60]">
+        {nama}
+      </h3>
+      <p className="mt-2 text-sm text-[#405675]">
+        Level: {level}
+      </p>
+    </div>
+  );
 }

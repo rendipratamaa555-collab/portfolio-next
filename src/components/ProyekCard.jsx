@@ -1,32 +1,44 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-export default function ProyekCard ({ proyek }) {
+export default function ProyekCard({ proyek }) {
+  const kategori = Array.isArray(proyek.kategori)
+    ? proyek.kategori
+    : String(proyek.kategori || "")
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean);
+
   return (
-    <Link
-    href={`/proyek/${proyek.slug}`}
-    className="block overflow-hidden rounded-xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 shadow-sm hover:shadow-md">
-      <Image
-      src={proyek.gambar}
-      alt={ `Tangkapan layar ${proyek.judul}` }
-      width={640}
-      height={420}
-      loading="eager"
-      className="h-auto w-full"
-      />
-      <div className="p-5">
-        <div className="flex flex-wrap gap-2">
-          {proyek.kategori && typeof proyek.kategori === 'string' && proyek.kategori.split(",").map((k) => (
-            <span
-            key={k.trim()}
-            className="rounded-full bg-latar dark:bg-gray-900 px-3 py-1 text-xs font-semibold text-primary">
-              {k.trim()}
-            </span>
-          ))}
-        </div>
-        <h3 className="mt-3 text-lg font-semibold text-primary">{proyek.judul}</h3>
-        <p className="mt-1 text-sm text-gray-600 dark:text-gray-400">{proyek.deskripsi}</p>
-      </div>
+    <Link href={`/proyek/${proyek.slug}`} className="block rounded-2xl hover:shadow-md">
+      <Card className="h-full">
+        <Image
+          src={proyek.gambar}
+          alt={`Tangkapan layar ${proyek.judul}`}
+          width={640}
+          height={420}
+          loading="eager"
+          className="h-auto w-full"
+        />
+        <CardHeader>
+          <div className="flex flex-wrap gap-2">
+            {kategori.map((item) => (
+              <Badge
+                key={item}
+                variant={item.toLowerCase().replace(/\./g, "")}
+              >
+                {item}
+              </Badge>
+            ))}
+          </div>
+          <CardTitle className="text-lg text-primary">
+            {proyek.judul}
+          </CardTitle>
+          <CardDescription>{proyek.deskripsi}</CardDescription>
+        </CardHeader>
+      </Card>
     </Link>
-  ) ;
+  );
 }
